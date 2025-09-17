@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>生日快樂卡</title>
+<style>
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh; margin: 0;
+    background: linear-gradient(120deg,#ffefba,#ffc3a0);
+    font-family: "Segoe UI", sans-serif;
+  }
+  .card {
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    background: white;
+  }
+  h1 {
+    font-size: 48px;
+    margin: 0;
+    animation: pop .8s infinite alternate;
+  }
+  p {
+    font-size: 20px;
+    margin-top: 10px;
+    color: #555;
+  }
+  button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    background: #ff7675;
+    color: white;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  button:hover { transform: scale(1.1); }
+  @keyframes pop {
+    from { transform: scale(1); }
+    to   { transform: scale(1.06); }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="greet">生日快樂 🎂</h1>
+    <p id="name">Dear MOM</p>
+    <button onclick="surprise()">點我有驚喜 ✨</button>
+  </div>
+
+<script>
+function surprise(){
+  document.getElementById('greet').textContent = '🎉 生日快樂，媽咪！';
+  document.getElementById('name').textContent = '願你每天都笑得像今天一樣開心！';
+
+  // confetti
+  for(let i=0;i<100;i++){
+    let d=document.createElement('div');
+    d.style.position='fixed';
+    d.style.left=(Math.random()*100)+'%';
+    d.style.top='-10px';
+    d.style.width='10px';
+    d.style.height='10px';
+    d.style.opacity=0.9;
+    d.style.background=['#ff4d4d','#ffd24d','#4dff88','#4da6ff'][i%4];
+    d.style.transform='rotate('+Math.random()*360+'deg)';
+    d.style.transition='top 2s linear, transform 2s';
+    document.body.appendChild(d);
+    setTimeout(()=>{ 
+      d.style.top = (100+Math.random()*40)+'%'; 
+      d.style.transform='rotate(720deg)'; 
+    },20);
+    setTimeout(()=>document.body.removeChild(d),3000);
+  }
+}
+</script>
+</body>
+</html>
